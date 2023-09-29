@@ -283,15 +283,17 @@ export function submitCompose(successCallback) {
         message = statusId === null ? messages.messagePublished : messages.messageSaved;
       }
 
-      dispatch(showAlert({
-        message,
-        action: messages.open,
-        dismissAfter: 10000,
-        onClick: () => browserHistory.push(
-          `/@${response.data.account.username}/${response.data.id}`,
-          { focusTarget: 'detailed-status' }
-        ),
-      }));
+      if (getState().getIn(['compose', 'show_published_alert'])) {
+        dispatch(showAlert({
+          message,
+          action: messages.open,
+          dismissAfter: 10000,
+          onClick: () => browserHistory.push(
+            `/@${response.data.account.username}/${response.data.id}`,
+            { focusTarget: 'detailed-status' }
+          ),
+        }));
+      }
     }).catch(function (error) {
       dispatch(submitComposeFail(error));
     });
