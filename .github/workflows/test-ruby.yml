@@ -5,7 +5,7 @@ on:
   push:
     branches:
       - 'main'
-      - 'stable-*'
+      - 'asteroidon-custom-stable-*'
   pull_request:
 
 env:
@@ -156,13 +156,6 @@ jobs:
             rspec-persistence
 
       - run: bin/flatware rspec
-
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        with:
-          files: coverage/lcov/*.lcov
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   test-e2e:
     name: End to End testing (.ruby-version)
@@ -336,9 +329,7 @@ jobs:
       fail-fast: false
       matrix:
         search-image:
-          - docker.elastic.co/elasticsearch/elasticsearch:7.17.29
-          - docker.elastic.co/elasticsearch/elasticsearch:8.19.23
-          - opensearchproject/opensearch:2
+          - ghcr.io/kadoshita/elasticsearch-kuromoji:7.17.4
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
